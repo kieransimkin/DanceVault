@@ -48,6 +48,8 @@ jobs:
           - {backend: nginx, php: '8.0', wordpress: '6.7'}
           - {backend: apache, php: '8.3', wordpress: '7.1.3'}
           - {backend: nginx, php: '8.3', wordpress: '7.1.3'}
+          - {backend: apache, php: '8.3', wordpress: '7.2'}
+          - {backend: nginx, php: '8.3', wordpress: '7.2'}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -86,7 +88,7 @@ jobs:
           build-dir: .build/cipherparcel
           categories: plugin_repo
           slug: cipherparcel
-          wp-version: '7.1.3'
+          wp-version: '7.2'
   release-evidence:
     needs: [validate, hosting, plugin-check]
     runs-on: ubuntu-24.04
@@ -106,7 +108,7 @@ jobs:
       - name: Verify packaged source
         shell: pwsh
         run: ./scripts/verify-package.ps1
-      - name: Verify all four complete hosting reports
+      - name: Verify all six complete hosting reports
         run: python3 scripts/release-evidence.py
       - uses: actions/upload-artifact@v4
         with:

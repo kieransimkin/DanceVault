@@ -10,9 +10,9 @@ version = re.search(r'^ \* Version: (\d+\.\d+\.\d+)$', (root / 'dancevault.php')
 package = root / f'dist/cipherparcel-{version}-wordpress.zip'
 digest = hashlib.sha256(package.read_bytes()).hexdigest()
 reports = [json.loads(p.read_text()) for p in (root / 'hosting-evidence').glob('*/acceptance.json')]
-expected = {('apache', '6.7', '8.0'), ('nginx', '6.7', '8.0'), ('apache', '7.1.3', '8.3'), ('nginx', '7.1.3', '8.3')}
+expected = {('apache', '6.7', '8.0'), ('nginx', '6.7', '8.0'), ('apache', '7.1.3', '8.3'), ('nginx', '7.1.3', '8.3'), ('apache', '7.2', '8.3'), ('nginx', '7.2', '8.3')}
 actual = {(r['backend'], r['wordpress'], '.'.join(r['php'].split('.')[:2])) for r in reports}
-assert len(reports) == 4 and actual == expected, 'Incomplete or unexpected hosting matrix'
+assert len(reports) == len(expected) and actual == expected, 'Incomplete or unexpected hosting matrix'
 required = {'anonymous exact full-byte authenticated round trip',
             'configured server blocks direct container URL',
             'missing server deny rule exposes ciphertext only',
@@ -50,4 +50,4 @@ audit. See the included hosting guide and changelog.
 (root / 'dist/release-notes.md').write_text(notes)
 (root / 'dist/acceptance-summary.json').write_text(json.dumps({'version': version, 'source': source,
     'zip_sha256': digest, 'hosting': [{key: r[key] for key in ('backend', 'wordpress', 'php', 'sodium', 'count')} for r in reports]}, indent=2) + '\n')
-print(f'PASS exact {version} package: four complete hosting reports, {sum(r["count"] for r in reports)} HTTP/WordPress assertions')
+print(f'PASS exact {version} package: {len(reports)} complete hosting reports, {sum(r["count"] for r in reports)} HTTP/WordPress assertions')

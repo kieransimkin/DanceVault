@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 - 2026-12-13
+
+- Require Apache and nginx acceptance on WordPress 7.2 alongside the existing configurations.
+- Add a WordPress.org publishing workflow that verifies the release package before submission when directory access is configured.
+
 ## 1.0.4 - 2026-11-02
 
 - Normalize Git text to LF for deterministic Windows/Linux source and package hashes, retaining CRLF only for Windows command scripts.
