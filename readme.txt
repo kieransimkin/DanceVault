@@ -2,7 +2,7 @@
 Contributors: kieransimkin0
 Tags: encrypted downloads, password protection, private files, file sharing, download expiry
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.0.5
 License: GPLv2 or later
