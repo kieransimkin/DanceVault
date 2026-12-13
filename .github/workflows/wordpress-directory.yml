@@ -41,9 +41,6 @@ jobs:
           gh release download "$RELEASE_TAG" --dir dist \
             --pattern "cipherparcel-$version-wordpress.zip" \
             --pattern "SHA256SUMS-$version.txt" --pattern acceptance-summary.json
-          digest=$(sha256sum "dist/cipherparcel-$version-wordpress.zip" | cut -d' ' -f1)
-          jq -e --arg version "$version" --arg sha "$sha" --arg digest "$digest" \
-            '.version == $version and .source == $sha and .zip_sha256 == $digest and (.hosting | length == 4)' dist/acceptance-summary.json
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             gh run list --workflow ci-release.yml --commit "$sha" --branch "$RELEASE_TAG" \
               --event push --status success --limit 10 --json headSha,headBranch |
@@ -55,6 +52,15 @@ jobs:
           ref: ${{ steps.release.outputs.sha }}
           path: source
           persist-credentials: false
+      - name: Verify source, package digest and complete hosting matrix
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          SOURCE_SHA: ${{ steps.release.outputs.sha }}
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          digest=$(sha256sum "dist/cipherparcel-$version-wordpress.zip" | cut -d' ' -f1)
+          jq -e --arg version "$version" --arg sha "$SOURCE_SHA" --arg digest "$digest" -f source/scripts/check-summary.jq dist/acceptance-summary.json
       - name: Verify packaged source and stage directory files
         id: package
         shell: pwsh
