@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 - 2026-12-13
+
+- Verify all six hosting results in the directory workflow. Exercise the same check before publishing a release.
+
 ## 1.0.5 - 2026-12-13
 
 - Require Apache and nginx acceptance on WordPress 7.2 alongside the existing configurations.

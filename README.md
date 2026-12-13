@@ -7,7 +7,7 @@ By **[Kieran Simkin](https://kieransimkin.co.uk/)** · [DanceFlow ecosystem](htt
 Encrypted, password-controlled file downloads with expiry and revocation. https://kieransimkin.co.uk/
 
 
-DanceFlow's independent WordPress component for private, password-controlled file delivery. Version 1.0.5 adds a gated WordPress.org publishing workflow for verified release packages. It keeps source and package hashes stable across Windows and Linux through Git LF normalization, while preserving the established DanceVault storage, route and encrypted-container compatibility identifiers. Install the matching versioned release ZIP and validate your actual host before private assets.
+DanceFlow's independent WordPress component for private, password-controlled file delivery. Version 1.0.6 checks all six hosting reports before WordPress.org submission. It keeps source and package hashes stable across Windows and Linux through Git LF normalization, while preserving the established DanceVault storage, route and encrypted-container compatibility identifiers. Install the matching versioned release ZIP and validate your actual host before private assets.
 
 ## Before every new workflow
 
@@ -86,7 +86,7 @@ Validation on 16 October 2026: all four real TLS/HTTP hosting combinations passe
 142 checks each (568 total): Apache and nginx/PHP-FPM on WordPress 6.7/PHP
 8.0.30 and WordPress 7.1.3/PHP 8.3.35, with sodium 1.0.18. The 60 crypto and
 11 handler cases pass too. CI records the actual versions, image identities,
-exact source and tested ZIP hash; the release-evidence job verifies all four
+exact source and tested ZIP hash; the release-evidence job verifies all six
 complete reports. These are isolated synthetic WordPress integrations. Repeat
 destination-host acceptance before real private files; no external security
 audit or production installation is claimed.
@@ -96,7 +96,7 @@ audit or production installation is claimed.
 `.github/workflows/ci-release.yml` validates every master push, pull request and manual run. It checks sodium, lints PHP, runs synthetic contracts, builds an allowlisted ZIP and verifies every packaged file against source and checksums. Official WordPress Plugin Check scans that exact extracted package using the plugin-repository category. Its results are retained, including contextual warnings. Checkout is pinned and credentials are not persisted; pull requests receive read-only access. Tests never need live site credentials or private files.
 
 A fresh `vMAJOR.MINOR.PATCH` tag runs the same checks and must match the plugin
-header and directory readme's stable tag. Official Plugin Check, all four hosting jobs and the complete-report/package-hash gate must
+header and directory readme's stable tag. Official Plugin Check, all six hosting jobs and the complete-report/package-hash gate must
 pass before publication. The publisher downloads that verified bundle and
 publishes its exact tested ZIP, checksum manifest and acceptance summary.
 Versions below 1.0 remain prereleases; the 1.0 series publishes stable releases.
