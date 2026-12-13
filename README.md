@@ -7,7 +7,7 @@ By **[Kieran Simkin](https://kieransimkin.co.uk/)** · [DanceFlow ecosystem](htt
 Encrypted, password-controlled file downloads with expiry and revocation. https://kieransimkin.co.uk/
 
 
-DanceFlow's independent WordPress component for private, password-controlled file delivery. Version 1.0.6 checks all six hosting reports before WordPress.org submission. It keeps source and package hashes stable across Windows and Linux through Git LF normalization, while preserving the established DanceVault storage, route and encrypted-container compatibility identifiers. Install the matching versioned release ZIP and validate your actual host before private assets.
+DanceFlow's independent WordPress component for private, password-controlled file delivery. Version 1.0.7 runs directory publishing independently after the release checks succeed. It keeps source and package hashes stable across Windows and Linux through Git LF normalization, while preserving the established DanceVault storage, route and encrypted-container compatibility identifiers. Install the matching versioned release ZIP and validate your actual host before private assets.
 
 ## Before every new workflow
 
@@ -139,6 +139,6 @@ Store `WPORG_SVN_USERNAME` and `WPORG_SVN_PASSWORD` in the repository’s
 `wordpress-org` environment. Set repository variable `WPORG_PLUGIN_SLUG`
 to `cipherparcel`. Enable `WPORG_PLUGIN_APPROVED` only after WordPress.org
 approval and verification of the exact package. Once enabled, successful
-stable release tags invoke the same publisher. Verify the SVN tag, public
+stable release tags trigger a standalone directory run on master. It verifies the triggering commit and tag before the publish job uses the wordpress-org environment. Verify the SVN tag, public
 listing and extracted directory download against the release ZIP after each
 publication.

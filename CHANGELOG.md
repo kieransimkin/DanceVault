@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 - 2026-12-13
+
+- Run the directory publisher independently after successful tag validation so it uses the configured WordPress.org environment. Verify the source against the triggering run.
+
 ## 1.0.6 - 2026-12-13
 
 - Verify all six hosting results in the directory workflow. Exercise the same check before publishing a release.
