@@ -6,11 +6,9 @@ on:
         description: Exact approved GitHub release tag
         required: true
         type: string
-  workflow_call:
-    inputs:
-      tag:
-        required: true
-        type: string
+  workflow_run:
+    workflows: ["Validate and publish CipherParcel"]
+    types: [completed]
 permissions:
   contents: read
   actions: read
@@ -19,6 +17,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       startsWith(github.event.workflow_run.head_branch, 'v') &&
+       vars.WPORG_PLUGIN_APPROVED == 'true' && vars.WPORG_PLUGIN_SLUG == 'cipherparcel')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -27,13 +32,14 @@ jobs:
       - name: Resolve exact tested release
         id: release
         env:
-          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+          TRIGGER_SHA: ${{ github.event.workflow_run.head_sha }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           [[ "$RELEASE_TAG" =~ ^v[1-9][0-9]*\.[0-9]+\.[0-9]+$ ]]
-          if [[ "$GITHUB_REF" != refs/heads/master && "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]]; then exit 1; fi
+          [[ "$GITHUB_REF" == refs/heads/master ]]
           version="${RELEASE_TAG#v}"
           sha=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
           [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
@@ -41,7 +47,9 @@ jobs:
           gh release download "$RELEASE_TAG" --dir dist \
             --pattern "cipherparcel-$version-wordpress.zip" \
             --pattern "SHA256SUMS-$version.txt" --pattern acceptance-summary.json
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            [[ "$sha" == "$TRIGGER_SHA" ]]
+          else
             gh run list --workflow ci-release.yml --commit "$sha" --branch "$RELEASE_TAG" \
               --event push --status success --limit 10 --json headSha,headBranch |
               jq -e --arg sha "$sha" --arg tag "$RELEASE_TAG" 'any(.[]; .headSha == $sha and .headBranch == $tag)'
@@ -54,7 +62,7 @@ jobs:
           persist-credentials: false
       - name: Verify source, package digest and complete hosting matrix
         env:
-          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
           SOURCE_SHA: ${{ steps.release.outputs.sha }}
         run: |
           set -euo pipefail
@@ -65,7 +73,7 @@ jobs:
         id: package
         shell: pwsh
         env:
-          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
         run: |
           $ErrorActionPreference = 'Stop'
           Move-Item -LiteralPath dist -Destination source/dist
