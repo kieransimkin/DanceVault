@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8 - 2026-12-18
+
+- Link the package homepage to the dedicated project guide.
+
 ## 1.0.7 - 2026-12-13
 
 - Run the directory publisher independently after successful tag validation so it uses the configured WordPress.org environment. Verify the source against the triggering run.
