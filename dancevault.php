@@ -2,10 +2,10 @@
 /**
  * Plugin Name: CipherParcel
  * Description: Encrypted, password-controlled file downloads with expiry and revocation. https://kieransimkin.co.uk/
- * Version: 1.0.7
+ * Version: 1.0.8
  * Requires at least: 6.7
  * Requires PHP: 8.0
- * Plugin URI: https://github.com/kieransimkin/DanceVault
+ * Plugin URI: https://kieransimkin.co.uk/danceflow/dancevault/
  * Author URI: https://profiles.wordpress.org/kieransimkin0/
  * Author: Kieran Simkin
  * License: GPL-2.0-or-later

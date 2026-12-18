@@ -30,7 +30,7 @@ assert re.fullmatch('[a-f0-9]{40}', source), 'Exact CI source identity required'
 rows = '\n'.join(f"| {r['backend']} | {r['wordpress']} | {r['php']} | {r['count']} |" for r in sorted(reports, key=lambda r: (r['wordpress'], r['backend'])))
 notes = f"""CipherParcel {version}
 
-Website: https://kieransimkin.co.uk/danceflow/
+Website: https://kieransimkin.co.uk/danceflow/dancevault/
 
 Validated source: {source}.
 

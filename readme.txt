@@ -4,7 +4,7 @@ Tags: encrypted downloads, password protection, private files, file sharing, dow
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ The complete functionality is included. No paid upgrade, external account, telem
 
 PHP sodium, HTTPS, private PHP temporary directories and suitable host configuration are required. The maximum file size is 100 MiB, subject to lower host limits. Validate the destination host with a synthetic file before using private assets. The included hosting guide explains the security boundary and reproducible WordPress/Apache/nginx acceptance checks.
 
-[Project website and DanceFlow ecosystem](https://kieransimkin.co.uk/danceflow/) | [Source and development](https://github.com/kieransimkin/DanceVault)
+[Project website](https://kieransimkin.co.uk/danceflow/dancevault/) | [DanceFlow ecosystem](https://kieransimkin.co.uk/danceflow/) | [Source and development](https://github.com/kieransimkin/DanceVault)
 
 = Privacy and data retention =
 
@@ -70,6 +70,9 @@ Uploads are limited to 100 MiB, with no chunk/resume/Range support. Host limits 
 No. The maintained suite verifies real isolated WordPress TLS/HTTP behaviour on Apache and nginx at the declared compatibility floor and current tested versions. This does not replace destination-host acceptance or an independent security audit.
 
 == Changelog ==
+
+= 1.0.8 =
+* Link to the project guide from the plugin details.
 
 = 1.0.7 =
 * Start directory publication after successful release validation.
